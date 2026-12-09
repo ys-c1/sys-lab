@@ -7,6 +7,7 @@ int main(void) {
     BTree t;
     bt_init(&t);
     for (uint64_t k = 0; k < 200; ++k) CK(bt_put(&t, k, k * 10) == 0);
+    CK(bt_size(&t) == 200);
     uint64_t v = 0;
     CK(bt_get(&t, 0, &v) == 0 && v == 0);
     CK(bt_get(&t, 199, &v) == 0 && v == 1990);
@@ -16,6 +17,7 @@ int main(void) {
     CK(sum == 1650);
     CK(bt_put(&t, 50, 999) == 0);
     CK(bt_get(&t, 50, &v) == 0 && v == 999);
+    CK(bt_size(&t) == 200);
     bt_free(&t);
     printf("%d checks, %d failures\n", checks, fails);
     return fails ? 1 : 0;
