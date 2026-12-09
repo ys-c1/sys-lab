@@ -13,7 +13,7 @@ int main(void) {
     CK(bt_get(&t, 1000, &v) == 1);
     uint64_t sum = 0;
     bt_scan(&t, 10, 20, &sum);
-    CK(sum == (uint64_t)((10 + 20) * 11 / 2) * 10);
+    CK(sum == 1650);
     CK(bt_put(&t, 50, 999) == 0);
     CK(bt_get(&t, 50, &v) == 0 && v == 999);
     bt_free(&t);

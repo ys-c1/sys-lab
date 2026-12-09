@@ -88,21 +88,20 @@ int bt_get(const BTree *t, uint64_t k, uint64_t *v) {
     return 1;
 }
 
-uint64_t bt_scan(const BTree *t, uint64_t lo, uint64_t hi, uint64_t *sum) {
-    if (!t || !t->root) return 0;
-    BNode *cur = t->root;
-    while (!cur->leaf) {
-        int i = 0;
-        while (i < cur->n && cur->keys[i] < lo) ++i;
-        cur = cur->kids[i];
-    }
+static uint64_t walk(const BNode *n, uint64_t lo, uint64_t hi) {
+    if (!n) return 0;
     uint64_t acc = 0;
-    while (cur) {
-        for (int i = 0; i < cur->n; ++i)
-            if (cur->keys[i] >= lo && cur->keys[i] <= hi) acc += cur->vals[i];
-        if (cur->n && cur->keys[cur->n - 1] > hi) break;
-        cur = cur->next;
+    if (n->leaf) {
+        for (int i = 0; i < n->n; ++i)
+            if (n->keys[i] >= lo && n->keys[i] <= hi) acc += n->vals[i];
+        return acc;
     }
+    for (int i = 0; i <= n->n; ++i) acc += walk(n->kids[i], lo, hi);
+    return acc;
+}
+
+uint64_t bt_scan(const BTree *t, uint64_t lo, uint64_t hi, uint64_t *sum) {
+    uint64_t acc = t ? walk(t->root, lo, hi) : 0;
     if (sum) *sum = acc;
     return acc;
 }
