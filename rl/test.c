@@ -9,6 +9,7 @@ int main(void) {
     CK(rl_tokens(&r) == 6);
     CK(rl_take(&r, 7, 0) == 1);
     CK(rl_take(&r, 6, 100) == 0);
+    CK(rl_take(&r, 1, 100) == 0);
     CK(rl_take(&r, 1, 100) == 1);
     CK(rl_take(&r, 1, 200) == 0);
     printf("%d checks, %d failures\n", checks, fails);

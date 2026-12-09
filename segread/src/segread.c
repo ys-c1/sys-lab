@@ -1,3 +1,4 @@
+#define _POSIX_C_SOURCE 200809L
 #include "segread.h"
 #include <fcntl.h>
 #include <sys/stat.h>

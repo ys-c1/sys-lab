@@ -11,7 +11,10 @@ int main(void) {
     CK(p.used == 2);
     CK(opool_release(&p, 0, 1) == 0);
     CK(opool_release(&p, 0, 1) == -2);
-    CK(opool_release(&p, 0, 99) == -3);
+    CK(opool_release(&p, 0, 99) == -2);
+    uint32_t i2; uint64_t g2;
+    CK(opool_acquire(&p, &i2, &g2) == 0);
+    CK(opool_release(&p, i2, g2 + 7) == -3);
     opool_free(&p);
     printf("%d checks, %d failures\n", checks, fails);
     return fails ? 1 : 0;

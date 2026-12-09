@@ -11,7 +11,7 @@ int main(void) {
     CK(b.flushed == 1);
     CK(bw_bytes(&b) == 8);
     CK(bw_add(&b, "0123456789012345", 16) == 0);
-    CK(bw_add(&b, "x", 1) == -3);
+    CK(bw_add(&b, "01234567890123456", 17) == -3);
     printf("%d checks, %d failures\n", checks, fails);
     return fails ? 1 : 0;
 }

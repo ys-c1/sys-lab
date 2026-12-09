@@ -1,3 +1,4 @@
+#define _POSIX_C_SOURCE 200809L
 #include "pager.h"
 #include <fcntl.h>
 #include <stdlib.h>
