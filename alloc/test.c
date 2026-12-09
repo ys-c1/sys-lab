@@ -8,12 +8,16 @@ int main(void) {
     void *pool = malloc(1 << 20);
     Buddy b;
     CK(buddy_init(&b, pool, 1 << 20, 12) == 0);
+    CK(b.pages == 256 && buddy_free_bytes(&b) == (1u << 20));
     void *p = buddy_alloc(&b, 0);
-    CK(p != NULL);
+    CK(p == pool);
     CK(buddy_free_bytes(&b) == (1u << 20) - 4096);
     CK(buddy_free(&b, p, 0) == 0);
     CK(buddy_free_bytes(&b) == (1u << 20));
-    CK(buddy_free(&b, pool, 99) == -1);
+    void *q = buddy_alloc(&b, 2);
+    CK(q != NULL && buddy_free_bytes(&b) == (1u << 20) - 16384);
+    CK(buddy_free(&b, q, 2) == 0);
+    CK(buddy_free(&b, (char *)pool + 1, 0) == -3);
     CK(buddy_init(&b, pool, 100, 12) == -2);
     free(pool);
     printf("%d checks, %d failures\n", checks, fails);
